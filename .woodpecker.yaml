@@ -1,6 +1,8 @@
 steps:
-  - name: smoke
-    image: alpine:3.20
+  - name: validate
+    # Alpine 3.24 didukung sampai 2028-06-01; digest diverifikasi dari
+    # registry Docker Hub 2026-12-31. Perbarui tag+digest bersamaan.
+    image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    pull: true
     commands:
-      - echo "local CI smoke ok"
-      - ls -la
+      - sh scripts/check.sh
