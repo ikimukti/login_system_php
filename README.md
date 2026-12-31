@@ -4,10 +4,12 @@ Placeholder/rencana sistem login berbasis PHP.
 
 ## Status
 
-**Belum ada kode aplikasi.** Per audit 2026-12-28 repo ini hanya berisi
-`.gitignore` dan `.woodpecker.yaml` (CI smoke); belum ada kode PHP,
-`composer.json`, test, skema database, maupun cara menjalankan yang terbukti.
-Jangan memakai repo ini untuk autentikasi produksi.
+**Belum ada kode aplikasi.** Per audit 2026-12-31 repo ini berisi dokumen
+tata kelola (README, AGENTS, CONTRIBUTING, SECURITY, LICENSE, template
+issue/PR), `.gitignore`, dan CI Woodpecker pemeriksa invariant; belum ada
+kode PHP, `composer.json`, test aplikasi, skema database, maupun cara
+menjalankan yang terbukti. Jangan memakai repo ini untuk autentikasi
+produksi.
 
 Nama repo menyatakan tujuan akhirnya (sistem login PHP), tetapi statusnya
 saat ini placeholder. Keputusan apakah repo ini akan diisi, diarsipkan, atau
@@ -27,11 +29,14 @@ yang benar-benar terbukti begitu kode pertama masuk.
 
 ## Struktur saat ini
 
-- `.woodpecker.yaml` — CI smoke lokal (hanya `echo` dan `ls -la`; belum
-  memeriksa kode PHP apa pun).
-- `.gitignore` — pola abaikan stack PHP.
-- `AGENTS.md`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/` — tata kelola
-  kontribusi dan pelaporan.
+- `.woodpecker.yaml` + `scripts/check.sh` — CI Woodpecker pemeriksa
+  invariant repo (belum ada kode PHP untuk di-lint; lihat issue #6).
+- `.gitignore` — pola abaikan stack PHP, secret, dan database lokal.
+- `AGENTS.md` — aturan keamanan autentikasi yang mengikat.
+- `CONTRIBUTING.md` — cara berkontribusi dan menulis issue berbukti.
+- `SECURITY.md` — kebijakan + kanal pelaporan kerentanan privat.
+- `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md`,
+  `.github/CODEOWNERS` — template dan kepemilikan review.
 
 ## Lisensi
 
