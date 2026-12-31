@@ -6,8 +6,10 @@ aplikasi, jadi belum ada versi yang didukung untuk pemakaian produksi.
 ## Melaporkan kerentanan
 
 Jangan membuka issue publik berisi detail eksploitasi, password, token, atau
-data pengguna asli. Hubungi pemilik repo (`ikimukti`) secara privat terlebih
-dahulu dengan:
+data pengguna asli. Laporkan secara privat lewat GitHub Private
+Vulnerability Reporting:
+https://github.com/ikimukti/login_system_php/security/advisories/new
+dengan:
 
 - deskripsi masalah dan dampaknya,
 - file/baris atau commit terkait,
