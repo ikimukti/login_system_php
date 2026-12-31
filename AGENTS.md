@@ -9,9 +9,10 @@ Panduan untuk agen AI dan kontributor manusia di repo ini.
 - Jangan mengklaim fitur login sudah ada. Jangan mengarang perintah
   build/run/test; perintah yang belum dijalankan wajib ditulis sebagai
   "belum terverifikasi".
-- File yang ada: `.woodpecker.yaml` (CI smoke `echo` + `ls -la`),
-  `.gitignore` (stack PHP), `README.md`, `LICENSE` (MIT), `CONTRIBUTING.md`,
-  template issue di `.github/ISSUE_TEMPLATE/`.
+- File yang ada: `.woodpecker.yaml` + `scripts/check.sh` (CI pemeriksa
+  invariant), `.gitignore` (stack PHP/secret/database), `README.md`,
+  `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md` (kanal pelaporan
+  kerentanan privat), template issue/PR dan CODEOWNERS di `.github/`.
 
 ## Aturan keamanan (mengikat sebelum kode login ditulis)
 
