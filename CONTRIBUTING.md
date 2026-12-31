@@ -6,8 +6,9 @@ berharga saat ini adalah desain keamanan, kerangka awal, dan dokumentasi.
 
 ## Sebelum mulai
 
-- Baca `README.md` (status proyek) dan `AGENTS.md` (aturan keamanan yang
-  mengikat untuk sistem login).
+- Baca `README.md` (status proyek), `AGENTS.md` (aturan keamanan yang
+  mengikat untuk sistem login), dan `SECURITY.md` (kanal pelaporan
+  kerentanan privat).
 - Cek issue terbuka agar tidak dobel; bila temuanmu sudah ada, tambahkan
   komentar pembaruan di issue itu.
 
