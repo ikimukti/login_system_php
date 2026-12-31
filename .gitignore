@@ -28,3 +28,31 @@
 *.swp
 *~
 .DS_Store
+
+# Secret & kredensial tambahan
+auth.json
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+config.local.php
+
+# Database lokal & dump (berisi hash password/data pengguna)
+*.sqlite
+*.sqlite3
+*.db
+*dump*.sql
+*.sql.gz
+backup*.sql
+
+# Sesi & unggahan runtime umum
+sess_*
+/uploads/
+/public/uploads/
+
+# Cadangan editor
+*.bak
+*.orig
