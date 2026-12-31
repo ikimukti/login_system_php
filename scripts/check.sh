@@ -1,0 +1,37 @@
+#!/bin/sh
+# Pemeriksaan invariant repo placeholder login_system_php.
+# Gagal keras (exit 1) bila invariant dilanggar; bukan smoke echo.
+set -u
+fail=0
+err() { echo "GAGAL: $1"; fail=1; }
+
+for f in README.md LICENSE AGENTS.md CONTRIBUTING.md SECURITY.md .gitignore .woodpecker.yaml \
+         .github/CODEOWNERS .github/pull_request_template.md \
+         .github/ISSUE_TEMPLATE/config.yml .github/ISSUE_TEMPLATE/audit.md \
+         .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md; do
+  [ -f "$f" ] || err "file wajib hilang: $f"
+done
+
+grep -q "MIT License" LICENSE 2>/dev/null || err "LICENSE bukan MIT"
+grep -Eq "image: alpine:[0-9.]+@sha256:[0-9a-f]{64}" .woodpecker.yaml || err "image CI tidak ter-pin digest"
+[ -d .github/workflows ] && err ".github/workflows ada (CI hanya Woodpecker)"
+
+for pat in "auth.json" "*.pem" "*.sqlite" "sess_*" ".env"; do
+  grep -qxF "$pat" .gitignore || err "pola .gitignore hilang: $pat"
+done
+
+# File rahasia/database tidak boleh ada di tree kerja yang ter-commit.
+for f in .env auth.json; do [ -e "$f" ] && err "file rahasia ada di repo: $f"; done
+find . -path ./.git -prune -o -type f \( -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.pem' -o -name 'sess_*' \) -print | grep -q . && err "file database/kunci/sesi ada di repo"
+
+# Begitu kode PHP masuk, CI wajib punya runtime PHP untuk lint.
+if find . -path ./.git -prune -o -type f -name '*.php' -print | grep -q .; then
+  if command -v php >/dev/null 2>&1; then
+    find . -path ./.git -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null || err "php -l gagal"
+  else
+    err "ada file PHP tetapi image CI tanpa runtime PHP; perbarui .woodpecker.yaml (issue #6)"
+  fi
+fi
+
+[ "$fail" -eq 0 ] && echo "check.sh: semua invariant lolos"
+exit "$fail"
