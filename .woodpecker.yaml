@@ -1,3 +1,10 @@
+# CI Woodpecker ci.dijoki.in — GitHub Actions mati (kebijakan pemilik).
+# Gate (issue #6): invariant repo + php -l untuk setiap file PHP yang
+# masuk. Versi PHP target aplikasi belum diputuskan pemilik; image
+# lint 8.2 hanya pemeriksa sintaks, bukan keputusan stack.
+when:
+  - event: [push, pull_request]
+
 steps:
   - name: validate
     # Alpine 3.25 didukung sampai 2028-11-01; digest diverifikasi dari
@@ -6,3 +13,19 @@ steps:
     pull: true
     commands:
       - sh scripts/check.sh
+  - name: php-lint
+    image: php:8.2-alpine
+    commands:
+      - |
+        files=$(find . -path ./.git -prune -o -type f -name '*.php' -print)
+        if [ -n "$files" ]; then
+          echo "$files" | while IFS= read -r f; do php -l "$f" > /dev/null || exit 1; done
+          echo "php -l ok: $(echo "$files" | wc -l) file"
+        else
+          echo "belum ada file PHP (placeholder); php-lint siap untuk kode pertama"
+        fi
+      - |
+        if [ -f composer.json ]; then
+          echo "composer.json ada: tambahkan composer validate/audit + test ke CI (AGENTS.md)"
+          exit 1
+        fi

@@ -29,8 +29,10 @@ yang benar-benar terbukti begitu kode pertama masuk.
 
 ## Struktur saat ini
 
-- `.woodpecker.yaml` + `scripts/check.sh` — CI Woodpecker pemeriksa
-  invariant repo (belum ada kode PHP untuk di-lint; lihat issue #6).
+- `.woodpecker.yaml` + `scripts/check.sh` — CI Woodpecker: pemeriksa
+  invariant repo + step `php-lint` (php:8.2-alpine) yang me-lint setiap
+  file PHP begitu kode pertama masuk; `composer.json` yang masuk tanpa
+  gate composer/test membuat CI gagal keras (issue #6).
 - `.gitignore` — pola abaikan stack PHP, secret, dan database lokal.
 - `AGENTS.md` — aturan keamanan autentikasi yang mengikat.
 - `CONTRIBUTING.md` — cara berkontribusi dan menulis issue berbukti.

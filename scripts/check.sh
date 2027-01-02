@@ -24,12 +24,13 @@ done
 for f in .env auth.json; do [ -e "$f" ] && err "file rahasia ada di repo: $f"; done
 find . -path ./.git -prune -o -type f \( -name '*.sqlite' -o -name '*.sqlite3' -o -name '*.pem' -o -name 'sess_*' \) -print | grep -q . && err "file database/kunci/sesi ada di repo"
 
-# Begitu kode PHP masuk, CI wajib punya runtime PHP untuk lint.
+# CI wajib punya step php-lint ber-runtime PHP (issue #6), dan
+# composer.json tidak boleh masuk tanpa gate composer/test di CI.
+grep -q "name: php-lint" .woodpecker.yaml || err "step php-lint hilang dari .woodpecker.yaml"
+grep -Eq "image: php:[0-9.]+-alpine" .woodpecker.yaml || err "image PHP lint hilang dari .woodpecker.yaml"
 if find . -path ./.git -prune -o -type f -name '*.php' -print | grep -q .; then
   if command -v php >/dev/null 2>&1; then
     find . -path ./.git -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null || err "php -l gagal"
-  else
-    err "ada file PHP tetapi image CI tanpa runtime PHP; perbarui .woodpecker.yaml (issue #6)"
   fi
 fi
 
