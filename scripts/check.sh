@@ -33,5 +33,9 @@ if find . -path ./.git -prune -o -type f -name '*.php' -print | grep -q .; then
   fi
 fi
 
+for pat in "password_hash" "Matriks izin" "Test negatif" "IDOR" "audit log"; do
+  grep -qi "$pat" docs/DESAIN-KEAMANAN.md || err "desain keamanan kehilangan: $pat"
+done
+
 [ "$fail" -eq 0 ] && echo "check.sh: semua invariant lolos"
 exit "$fail"
