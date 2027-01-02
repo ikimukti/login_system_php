@@ -43,3 +43,15 @@ yang benar-benar terbukti begitu kode pertama masuk.
 ## Lisensi
 
 MIT — lihat [LICENSE](LICENSE).
+
+## Persiapan dependensi/test/deploy (interim)
+
+Belum ada stack yang diputuskan, jadi belum ada `composer.json` yang
+dikarang. Yang sudah disiapkan sebelum kode pertama: desain keamanan
+mengikat di `docs/DESAIN-KEAMANAN.md`, `.env.example` (nama variabel
+saja), CI pemeriksa invariant + php-lint, dan aturan bahwa
+`composer.json` yang masuk wajib disertai `composer.lock`, test
+login/logout/session/CSRF/rate-limit, dan perintah jalan/deploy yang
+terbukti — CI gagal keras bila manifest masuk tanpa gate itu.
+Versi PHP/ekstensi/database final menunggu keputusan pemilik bersama
+status placeholder (issue #5/#8).
